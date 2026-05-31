@@ -1,6 +1,7 @@
 package com.example.ESPE_Tech.controller;
 
 import com.example.ESPE_Tech.dto.CategoriaReporteDTO;
+import com.example.ESPE_Tech.service.AiService;
 import com.example.ESPE_Tech.service.InventarioService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,9 +14,11 @@ import java.util.List;
 public class InventarioController {
 
     private final InventarioService inventarioService;
+    private final AiService aiService;
 
-    public InventarioController(InventarioService inventarioService) {
+    public InventarioController(InventarioService inventarioService, AiService aiService) {
         this.inventarioService = inventarioService;
+        this.aiService = aiService;
     }
 
     @GetMapping("/reporte-imperativo")
@@ -26,5 +29,11 @@ public class InventarioController {
     @GetMapping("/reporte-funcional")
     public List<CategoriaReporteDTO> reporteFuncional() {
         return inventarioService.procesarFuncional();
+    }
+
+    @GetMapping("/resumen-ai")
+    public String resumenAi() {
+        List<CategoriaReporteDTO> reporte = inventarioService.procesarFuncional();
+        return aiService.generarResumenInventario(reporte);
     }
 }
